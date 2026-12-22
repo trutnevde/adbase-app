@@ -1,0 +1,82 @@
+/* Сравнение */
+.compareBody {font-size:1.13cqw;min-width:0}
+.compareTop,.matrixKey,.matrixKey>span,.presets,.clientCount,.tariff div,.monthPrice {display:flex;align-items:center}
+.compareTop {gap:2.5em;margin-bottom:1.26cqw}
+.deck main.compare h1 {font-size:2.2cqw;line-height:1.13;flex:1}
+.matrixKey {gap:1.25em;color:#d0ccdb;font-size:.95em}
+.matrixKey>span {gap:.56em}
+.compareTop .textlink {font-size:1em}
+.matrixScroll {overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#9187c3 transparent;scrollbar-width:thin}
+.matrix {table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;font-size:1.08cqw;line-height:1.15;color:#f7f5ff}
+.categoryCol {width:12.5%}
+.featureCol {width:31%}
+.matrix th,.matrix td {border-bottom:1px solid #ffffff15;text-align:center;padding:0 .2em;height:2.22cqw;font-weight:450}
+.matrix [scope=row],.matrix .groupName,.matrix thead th:nth-child(2) {text-align:left;padding-left:0}
+.matrix .groupName {color:#b7b1ca;padding-right:2em}
+.matrix tbody .groupName {vertical-align:top;padding-top:.45em;font-weight:540}
+.matrix thead th {font-weight:620;color:#ddd9ea;height:2.54cqw}
+.matrix tbody+tbody tr:first-child>* {border-top:1px solid #ffffff38}
+.matrix td:first-of-type,.matrix thead th:nth-child(3) {background:#302b48;color:#e3ddff}
+.matrix thead th:nth-child(3) {border-radius:.7em .7em 0 0}
+.matrix tbody:last-child tr:last-child td:first-of-type {border-radius:0 0 .7em .7em}
+.availability {display:inline-block;vertical-align:middle;border-radius:50%;width:.68em;height:.68em;background:#a0ddc1}
+.availability[data-value="~"] {background:linear-gradient(90deg,#ffcd77 50%,transparent 50%);border:1px solid #ffcd77}
+.availability[data-value="-"] {height:2px;width:.59em;border-radius:2px;background:#888597}
+.matrix tbody tr:hover>*:not(.groupName) {box-shadow:inset 0 0 0 3em #ffffff0a}
+.comparisonNotes a {display:block;color:#c5bbff;margin:.48em 0;text-underline-offset:.18em}
+.comparisonNotes p+p {margin-top:.7em}
+.scrollCue {display:none}
+
+@media(max-aspect-ratio:6/5),(max-width:760px) and (orientation:portrait) {
+  .compareBody {max-width:100%;font-size:16px}
+  .compareTop {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.9em .8em;margin-bottom:1.1em}
+  .deck main.compare h1 {flex:0 0 100%;font-size:clamp(23px,5.8vw,42px)}
+  .matrixKey {gap:.75em;font-size:clamp(12px,3vw,16px)}
+  .matrixKey>span {gap:.35em}
+  .compareTop .textlink {font-size:clamp(12px,3vw,16px)}
+  .scrollCue {display:inline;color:#c5bbff}
+  .matrix {font-size:14px;min-width:676px}
+  .matrix .groupName,.matrix .categoryCol {display:none}
+  .matrix .featureCol {width:172px}
+  .matrix th,.matrix td,.matrix thead th {height:2.85em}
+  .matrix [scope=row],.matrix thead th:nth-child(2) {position:sticky;left:0;background:#19191f;padding:.52em .6em;box-shadow:2px 0 5px #12121650}
+  .matrixScroll {padding-bottom:.55em}
+}
+
+/* Подписка */
+.presets button {border:1px solid #ffffff3b;border-radius:4em;line-height:1.15;font-size:.95em}
+.presets [aria-pressed=true] {background:#c5bbff;color:#18171e;border-color:#c5bbff;font-weight:600}
+.priceBody {display:grid;grid-template-columns:1fr 1fr;gap:6cqw;align-items:center;font-size:1.48cqw}
+.priceBody>div {min-width:0}
+html[data-deck=Subscription] .deck main.subscription .priceIntro h1 {font-size:4.54cqw;line-height:1.07}
+.priceIntro p {margin:1.1em 0;color:var(--body);max-width:37ch;line-height:1.36}
+.tariff {margin:1.3em 0 1.2em;border-top:1px solid #27203f42}
+.tariff div {padding:.78em 0;border-bottom:1px solid #27203f42}
+.tariff dd {font-weight:640;margin:0}
+.priceIntro .textlink {font-size:.92em}
+.calculator {border-radius:2cqw;background:#18181c;color:#faf9ff;padding:3.1cqw;font-size:1.52cqw}
+.clientCount label {font-size:1.47em;font-weight:540;line-height:1.12;letter-spacing:-.04em}
+.clientCount input {width:39%;background:#27272f;color:#dfd9ff;border:1px solid #ffffff3d;border-radius:.37em;text-align:center;font-size:1.87em;font-weight:620;letter-spacing:-.03em;padding:.35em .1em;appearance:textfield}
+.clientCount input::-webkit-inner-spin-button,.clientCount input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.presets {margin:1.25em 0 1.8em;gap:.52em}
+.presets button {flex:1;padding:.58em .16em}
+.quote {border-top:1px solid #ffffff40;padding-top:1.5em;min-height:9.6em}
+.formula {font-variant-numeric:tabular-nums;color:#cbc9d4}
+.monthPrice {margin:.54em 0 .52em;gap:.6em;align-items:baseline;color:#c5bbff;white-space:nowrap}
+.monthPrice strong {font-family:var(--head);font-size:min(3.12em,calc(19em / (var(--digits) + 1.5)));line-height:1.14;letter-spacing:-.046em;font-weight:550}
+.quote p {font-size:.92em;color:#e3dfef;line-height:1.36}
+
+@media(max-aspect-ratio:6/5),(max-width:760px) and (orientation:portrait) {
+  .priceBody,.calculator {font-size:clamp(16px,2.4vw,21px)}
+  .priceBody {grid-template-columns:1fr;gap:1.7em;padding:1em 0}
+  html[data-deck=Subscription] .deck main.subscription .priceIntro h1 {font-size:clamp(32px,9vw,54px)}
+  .priceIntro p {max-width:46ch}
+  .tariff {font-size:clamp(14px,4vw,20px)}
+  .calculator {padding:clamp(17px,5.4vw,38px);border-radius:22px}
+  .clientCount label {font-size:1.2em}
+  .clientCount input {font-size:1.56em}
+  .presets {margin-bottom:1.25em}
+  .quote {min-height:0;padding-top:1.2em}
+  .monthPrice strong {font-size:min(10vw,calc(15em / (var(--digits) + 1.5)))}
+  .formula {font-size:.93em}
+}
