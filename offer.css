@@ -1,6 +1,6 @@
 /* Сравнение */
 .compareBody {font-size:1.13cqw;min-width:0}
-.compareTop,.matrixKey,.matrixKey>span,.presets,.clientCount,.tariff div,.monthPrice {display:flex;align-items:center}
+.compareTop,.matrixKey,.matrixKey>span {display:flex;align-items:center}
 .compareTop {gap:2.5em;margin-bottom:1.26cqw}
 .deck main.compare h1 {font-size:2.2cqw;line-height:1.13;flex:1}
 .matrixKey {gap:1.25em;color:#d0ccdb;font-size:.95em}
@@ -44,6 +44,8 @@
 }
 
 /* Подписка */
+.presets,.monthPrice,.clientCount,.tariff div {display:flex;align-items:center}
+.clientCount,.tariff div {justify-content:space-between;gap:1.5em}
 .presets button {border:1px solid #ffffff3b;border-radius:4em;line-height:1.15;font-size:.95em}
 .presets [aria-pressed=true] {background:#c5bbff;color:#18171e;border-color:#c5bbff;font-weight:600}
 .priceBody {display:grid;grid-template-columns:1fr 1fr;gap:6cqw;align-items:center;font-size:1.48cqw}
@@ -52,7 +54,7 @@ html[data-deck=Subscription] .deck main.subscription .priceIntro h1 {font-size:4
 .priceIntro p {margin:1.1em 0;color:var(--body);max-width:37ch;line-height:1.36}
 .tariff {margin:1.3em 0 1.2em;border-top:1px solid #27203f42}
 .tariff div {padding:.78em 0;border-bottom:1px solid #27203f42}
-.tariff dd {font-weight:640;margin:0}
+.tariff dd {font-weight:640;margin:0;text-align:right;white-space:nowrap}
 .priceIntro .textlink {font-size:.92em}
 .calculator {border-radius:2cqw;background:#18181c;color:#faf9ff;padding:3.1cqw;font-size:1.52cqw}
 .clientCount label {font-size:1.47em;font-weight:540;line-height:1.12;letter-spacing:-.04em}
@@ -72,6 +74,7 @@ html[data-deck=Subscription] .deck main.subscription .priceIntro h1 {font-size:4
   html[data-deck=Subscription] .deck main.subscription .priceIntro h1 {font-size:clamp(32px,9vw,54px)}
   .priceIntro p {max-width:46ch}
   .tariff {font-size:clamp(14px,4vw,20px)}
+  .tariff div,.clientCount {gap:1em}
   .calculator {padding:clamp(17px,5.4vw,38px);border-radius:22px}
   .clientCount label {font-size:1.2em}
   .clientCount input {font-size:1.56em}

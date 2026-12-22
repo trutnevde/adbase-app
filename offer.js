@@ -101,16 +101,16 @@ function subscriptionCost(n) {
 function pricingSlide() {
   return `<section class="priceBody"><div class="priceIntro">
     <h1>Подписка<br>на AdBase</h1>
-    <p>Стоимость зависит от числа компаний, которые ведёт агентство.</p>
+    <p>Стоимость подписки зависит от числа клиентов агентства.</p>
     <dl class="tariff">
-      <div><dt>Первые 5 компаний</dt><dd>3 900 ₽ в месяц</dd></div>
-      <div><dt>С 6-й по 50-ю</dt><dd>+400 ₽ за каждую</dd></div>
-      <div><dt>С 51-й компании</dt><dd>+200 ₽ за каждую</dd></div>
+      <div><dt>Первые 5 клиентов</dt><dd>3 900 ₽ в месяц</dd></div>
+      <div><dt>С 6-го по 50-го</dt><dd>+400 ₽ за каждого</dd></div>
+      <div><dt>С 51-го клиента</dt><dd>+200 ₽ за каждого</dd></div>
     </dl>
     ${btn('data-showsteps','Как подключить агентство','textlink','target')}
   </div>
   <div class="calculator">
-    <div class="clientCount"><label for="clients">Количество<br>компаний</label>
+    <div class="clientCount"><label for="clients">Количество<br>клиентов</label>
       <input id="clients" type="number" min="1" step="1" inputmode="numeric" value="100" required></div>
     <div class="presets" role="group" aria-label="Примеры расчёта">${[5,10,30,50,100].map(n=>`<button data-qty="${n}">${n}</button>`).join('')}</div>
     <div class="quote" aria-live="polite" aria-atomic="true"></div>
@@ -126,14 +126,14 @@ function setupPricing(container) {
     const valid = count.validity.valid && Number.isSafeInteger(n * 400);
     count.setAttribute('aria-invalid',!valid);
     if (!valid) {
-      quote.textContent = 'Введите целое число компаний от 1.';
+      quote.textContent = 'Введите целое число клиентов от 1.';
       return;
     }
     const {regular,extra,total} = subscriptionCost(n);
     const parts = ['3 900', regular && rubles(regular)+' × 400', extra && rubles(extra)+' × 200'].filter(Boolean);
     quote.innerHTML = `<div class="formula">${parts.join(' + ')} ₽</div>
       <div class="monthPrice" style="--digits:${String(total).length}"><strong>${rubles(total)} ₽</strong> / мес.</div>
-      <p>${n <= 5 ? 'Все компании входят в базовую стоимость.' : 'В среднем '+rubles(Math.round(total/n))+' ₽ за компанию в месяц'}</p>`;
+      <p>${n <= 5 ? 'В подписку входит до 5 клиентов.' : 'В среднем '+rubles(Math.round(total/n))+' ₽ за клиента в месяц'}</p>`;
   }
   presets.forEach(b => b.onclick = () => { count.value = b.dataset.qty; update(); });
   count.oninput = update;
