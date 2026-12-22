@@ -124,6 +124,7 @@ function pricingSlide() {
       <div><dt>С 6-го по 50-го</dt><dd>+400 ₽ за каждого</dd></div>
       <div><dt>С 51-го клиента</dt><dd>+200 ₽ за каждого</dd></div>
     </dl>
+    ${btn('data-showsteps','Как подключить агентство','textlink','target')}
   </div>
   <div class="calculator">
     <div class="clientCount"><label for="clients">Количество<br>клиентов</label>
@@ -131,20 +132,22 @@ function pricingSlide() {
     <div class="presets" role="group" aria-label="Примеры расчёта">${[5,10,30,50,100].map(n=>`<button data-qty="${n}">${n}</button>`).join('')}</div>
     <div class="quote" aria-live="polite" aria-atomic="true"></div>
   </div>
-  ${btn('data-showsteps','Как подключить агентство','textlink','target')}
-  <address class="contactLinks">
-    <strong>Связаться</strong>
-    <a href="https://t.me/iig_dtrutnev" target="_blank" rel="noopener noreferrer" aria-label="Telegram @iig_dtrutnev">
+  <address class="contactLinks" aria-label="Связаться с AdBase">
+    <a class="contactTelegram" href="https://t.me/iig_dtrutnev" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="16" fill="#229ED9"/>
-        <path fill="#fff" d="M7.1 15.1 23.2 8.8c1-.4 1.6.1 1.3 1.4l-2.8 13.1c-.2 1-.9 1.1-1.6.6l-6-4.4c-.7-.5-.8-.9-.1-1.6l6.3-5.7c.5-.5.2-.7-.4-.3l-8.3 5.2c-.5.3-1 .4-1.6.2l-3-.9c-1-.3-1-.9.1-1.3Z"/>
-      </svg>@iig_dtrutnev
+        <circle cx="16" cy="16" r="16" fill="white"/>
+        <path fill="#087ac4" d="M7.1 15.1 23.2 8.8c1-.4 1.6.1 1.3 1.4l-2.8 13.1c-.2 1-.9 1.1-1.6.6l-6-4.4c-.7-.5-.8-.9-.1-1.6l6.3-5.7c.5-.5.2-.7-.4-.3l-8.3 5.2c-.5.3-1 .4-1.6.2l-3-.9c-1-.3-1-.9.1-1.3Z"/>
+      </svg>
+      <span><strong>Написать в Telegram</strong><span class="contactValue">@iig_dtrutnev</span></span>
+      ${icon('up')}
     </a>
-    <a href="mailto:dtrutnev@iig.ru" aria-label="Электронная почта dtrutnev@iig.ru">
+    <a class="contactMail" href="mailto:dtrutnev@iig.ru">
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="16" fill="#19191c"/>
+        <circle cx="16" cy="16" r="16" fill="#5745c5"/>
         <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="9.5" width="18" height="13" rx="2.2"/><path d="m8 11 8 6 8-6"/></g>
-      </svg>dtrutnev@iig.ru
+      </svg>
+      <span><strong>Написать на почту</strong><span class="contactValue">dtrutnev@iig.ru</span></span>
+      ${icon('up')}
     </a>
   </address></section>`;
 }
