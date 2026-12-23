@@ -110,26 +110,30 @@ function comparisonDetails() {
 }
 
 const rubles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
-function subscriptionCost(n) {
-  const regular = Math.max(0, Math.min(50,n) - 5);
-  const extra = Math.max(0,n - 50);
-  return {regular, extra, total:3900 + regular * 400 + extra * 200};
-}
+const plans = [
+  {size:10, price:9900},
+  {size:30, price:16900},
+  {size:60, price:29900},
+  {size:120, price:49900},
+  {size:150, price:59900, from:true}
+];
+const planSize = plan => plan.size + (plan.from ? '+' : '');
+const planPrice = (plan, amount=plan.price) => (plan.from ? 'от ' : '') + rubles(amount) + ' ₽';
 function pricingSlide() {
   return `<section class="priceBody"><div class="priceIntro">
-    <h1>Подписка<br>на AdBase</h1>
-    <p>Стоимость подписки зависит от числа клиентов агентства.</p>
-    <dl class="tariff">
-      <div><dt>Первые 5 клиентов</dt><dd>3 900 ₽ в месяц</dd></div>
-      <div><dt>С 6-го по 50-го</dt><dd>+400 ₽ за каждого</dd></div>
-      <div><dt>С 51-го клиента</dt><dd>+200 ₽ за каждого</dd></div>
-    </dl>
+    <h1>Подписка на AdBase</h1>
+    <table class="tariff" aria-label="Стоимость пакетов AdBase" aria-describedby="unitNote">
+      <thead><tr><th scope="col">Аккаунтов</th><th scope="col">В месяц</th><th scope="col">За аккаунт*</th></tr></thead>
+      <tbody>${plans.map(plan=>`<tr data-plan="${plan.size}"><th scope="row">${planSize(plan)}</th>
+        <td>${planPrice(plan)}</td><td>${planPrice(plan,Math.round(plan.price/plan.size))}</td></tr>`).join('')}</tbody>
+    </table>
+    <p id="unitNote">* При полном заполнении пакета. Для 150+ расчёт приведён на 150 аккаунтов.</p>
     ${btn('data-showsteps','Как подключить агентство','textlink','target')}
   </div>
   <div class="calculator">
-    <div class="clientCount"><label for="clients">Количество<br>клиентов</label>
-      <input id="clients" type="number" min="1" step="1" inputmode="numeric" value="100" required></div>
-    <div class="presets" role="group" aria-label="Примеры расчёта">${[5,10,30,50,100].map(n=>`<button data-qty="${n}">${n}</button>`).join('')}</div>
+    <div class="accountCount"><label for="accounts">Количество<br>аккаунтов</label>
+      <input id="accounts" type="number" min="1" step="1" inputmode="numeric" value="30" required></div>
+    <div class="presets" role="group" aria-label="Пакеты аккаунтов">${plans.map(plan=>`<button data-qty="${plan.size}">${planSize(plan)}</button>`).join('')}</div>
     <div class="quote" aria-live="polite" aria-atomic="true"></div>
   </div>
   <address class="contactLinks" aria-label="Связаться с AdBase">
@@ -152,23 +156,29 @@ function pricingSlide() {
   </address></section>`;
 }
 function setupPricing(container) {
-  const count = container.querySelector('#clients');
+  const count = container.querySelector('#accounts');
   const presets = container.querySelectorAll('[data-qty]');
+  const rows = container.querySelectorAll('[data-plan]');
   const quote = container.querySelector('.quote');
   function update() {
     const n = count.valueAsNumber;
-    presets.forEach(b => b.setAttribute('aria-pressed',Number(b.dataset.qty) === n));
-    const valid = count.validity.valid && Number.isSafeInteger(n * 400);
+    const valid = count.validity.valid && Number.isSafeInteger(n);
+    const plan = valid ? plans.find(p => p.from || n <= p.size) : null;
+    presets.forEach(b => b.setAttribute('aria-pressed',Number(b.dataset.qty) === plan?.size));
+    rows.forEach(row => row.classList.toggle('selected',Number(row.dataset.plan) === plan?.size));
     count.setAttribute('aria-invalid',!valid);
     if (!valid) {
-      quote.textContent = 'Введите целое число клиентов от 1.';
+      quote.textContent = 'Введите целое число аккаунтов от 1.';
       return;
     }
-    const {regular,extra,total} = subscriptionCost(n);
-    const parts = ['3 900', regular && rubles(regular)+' × 400', extra && rubles(extra)+' × 200'].filter(Boolean);
-    quote.innerHTML = `<div class="formula">${parts.join(' + ')} ₽</div>
-      <div class="monthPrice" style="--digits:${String(total).length}"><strong>${rubles(total)} ₽</strong> / мес.</div>
-      <p>${n <= 5 ? 'В подписку входит до 5 клиентов.' : 'В среднем '+rubles(Math.round(total/n))+' ₽ за клиента в месяц'}</p>`;
+    const size = n > plan.size ? planSize(plan) : plan.size;
+    const detail = !plan.from
+      ? 'В среднем '+rubles(Math.round(plan.price/n))+' ₽ за аккаунт в месяц'
+      : n > plan.size ? 'Напишите нам, чтобы уточнить стоимость для вашего агентства.'
+      : planPrice(plan,Math.round(plan.price/plan.size))+' за аккаунт при заполнении пакета на 150 аккаунтов';
+    quote.innerHTML = `<div class="packageSize">Пакет на ${size} аккаунтов</div>
+      <div class="monthPrice${plan.from ? ' startingPrice' : ''}"><strong>${planPrice(plan)}</strong> / мес.</div>
+      <p>${detail}</p>`;
   }
   presets.forEach(b => b.onclick = () => { count.value = b.dataset.qty; update(); });
   count.oninput = update;
